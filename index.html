@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enlaces — Puai</title>
+  <meta name="description" content="Enlaces de Puai Nahoe: Substack, Github, Letterboxd y más.">
+
+  <link rel="preload" as="image" href="img/foto.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Oswald:wght@500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="escena">
+
+    <!-- Fondo: capa de parallax (fuera de la pagina rae) + Ken Burns (dentro de la paginaaaaa) -->
+    <div class="fondo-parallax" aria-hidden="true">
+      <div class="fondo"></div>
+    </div>
+
+    <main class="tarjeta">
+      <h1 class="titulo" aria-live="polite"><span class="titulo__texto">Enlaces</span></h1>
+
+      <section class="papel">
+        <div class="papel__contenido">
+
+          <nav class="menu" aria-label="Enlaces">
+            <div class="menu__grupo">
+              <h2 class="menu__titulo">01 — Personal</h2>
+              <a class="menu__link" href="https://www.youtube.com/@LastPuaiOverture" data-titulo="Youtube">Youtube</a>
+              <a class="menu__link" href="https://substack.com/@puainahoe" data-titulo="Substack">Substack</a>
+              <a class="menu__link" href="https://steamcommunity.com/id/Impostorsussus/" data-titulo="Steam">Steam</a>
+            </div>
+            <div class="menu__grupo">
+              <h2 class="menu__titulo">02 — Profesional</h2>
+              <a class="menu__link" href="https://github.com/FakeUlysses22" data-titulo="Github">Github</a>
+              <a class="menu__link" href="https://www.linkedin.com/in/puai-nahoe-84928835b/" data-titulo="Linkedin">Linkedin</a>
+            </div>
+            <div class="menu__grupo">
+              <h2 class="menu__titulo">03 — Log slop</h2>
+              <a class="menu__link" href="https://letterboxd.com/Odiseo89/" data-titulo="Letterboxd">Letterboxd</a>
+              <a class="menu__link" href="https://www.goodreads.com/user/show/179207967-stadtholder89" data-titulo="Goodreads">Goodreads</a>
+            </div>
+          </nav>
+
+          <p class="firma">Puai<br>Nahoe</p>
+        </div>
+      </section>
+
+      <div class="foto">
+        <img src="img/foto.webp" width="1400" height="1000" decoding="async"
+             alt="Vitrina nocturna del Datacentre de IBM, años sesenta, con una pareja mirando los computadores">
+
+        <!-- Tablero de estación: lo llena js/main.js -->
+        <div class="reloj" role="timer" aria-label="Hora en Santiago">
+          <div class="reloj__fila"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Grano de película y viñeta -->
+    <div class="pelicula" aria-hidden="true"></div>
+    <div class="vineta" aria-hidden="true"></div>
+  </div>
+</body>
+</html>

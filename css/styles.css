@@ -1,0 +1,358 @@
+/* ==========================================================
+   Enlaces — Puai
+   Pagina CSS, reglas generales y eso
+   ========================================================== */
+
+:root {
+  --rojo: #B32A18;
+  --rojo-oscuro: #7A1A10;
+  --papel: #E3D9C2;
+  --tinta: #1A1A1A;
+  --tablero: #1E1714;
+  --tablero-letra: #F0E6CF;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #2A1A12;
+  color: var(--rojo);
+  font-family: 'Oswald', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--rojo-oscuro); }
+a:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+/* ---------- Escena y fondo ---------- */
+
+.escena {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7vh 4vw;
+}
+
+.fondo-parallax {
+  position: absolute;
+  inset: -40px;
+  will-change: transform;          /* js/main.js mueve esta capa */
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  background: #2A1A12 url(../img/fondo.webp) center 60% / cover no-repeat;
+  transform-origin: 60% 70%;
+  will-change: transform;
+  animation:
+    ken-burns-entrada 9s cubic-bezier(.2, .6, .2, 1) both,
+    ken-burns-deriva 40s ease-in-out 9s infinite alternate;
+}
+
+@keyframes ken-burns-entrada {
+  from { transform: scale(1.2) translate(2%, 1.5%); }
+  to   { transform: scale(1.05); }
+}
+
+@keyframes ken-burns-deriva {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.11) translate(-1.5%, -1%); }
+}
+
+/* ---------- Tarjeta ---------- */
+
+.tarjeta {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  will-change: transform;          /* js/main.js mueve esta capa */
+}
+
+/* ---------- Titular ---------- */
+
+.titulo {
+  position: absolute;
+  z-index: 3;
+  left: 1.2cqw;
+  right: 1cqw;
+  top: 3.2cqw;
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 20cqw;          /* js/main.js lo ajusta para que cada palabra quepa */
+  line-height: .82;
+  letter-spacing: -.045em;
+  color: var(--rojo);
+  opacity: .94;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.titulo__texto { display: inline-block; }
+
+/* ---------- Panel de papel ---------- */
+
+.papel {
+  position: relative;
+  flex: 1 1 380px;
+  min-width: 0;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  /* arriba se reserva el alto del titular para que nunca tape el menú */
+  padding: 25cqw 26px 26px;
+  background: var(--papel) url(../img/papel.webp) center / 600px repeat;
+}
+
+.papel__contenido {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ---------- Menú ---------- */
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px 24px;
+}
+
+.menu__grupo { display: flex; flex-direction: column; }
+
+.menu__titulo {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.menu__link:hover,
+.menu__link:focus-visible,
+.menu__link--activo { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Firma ---------- */
+
+.firma {
+  align-self: flex-end;
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 42px;
+  line-height: .86;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ---------- Foto ---------- */
+
+.foto {
+  position: relative;
+  flex: 1 1 340px;
+  min-height: 640px;
+  background: #3A2418;
+  overflow: hidden;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 78%;
+  transform-origin: 30% 75%;
+  will-change: transform;
+  animation: ken-burns-foto 30s ease-in-out infinite alternate;
+}
+
+@keyframes ken-burns-foto {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.08) translate(-1%, -.5%); }
+}
+
+/* ---------- Reloj de estación (split-flap) ---------- */
+
+.reloj {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 22px;
+  padding: 7px;
+  border-radius: 4px;
+  background: #0F0B09;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 17px;
+}
+
+.reloj__fila {
+  display: flex;
+  gap: 2px;
+}
+
+.celda {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.55em;
+  border-radius: 2px;
+  background: var(--tablero);
+  color: var(--tablero-letra);
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* línea del medio de cada paleta */
+.celda::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, .6);
+}
+
+.celda--vacia { background: #17110F; }
+
+.celda--gira { animation: paleta 70ms linear; }
+
+@keyframes paleta {
+  0%   { transform: scaleY(1); }
+  50%  { transform: scaleY(.15); }
+  100% { transform: scaleY(1); }
+}
+
+/* ---------- Grano de película y viñeta ---------- */
+
+.pelicula {
+  position: fixed;
+  /* solo un poco más grande que la pantalla: lo justo para moverse */
+  inset: -192px;
+  z-index: 10;
+  pointer-events: none;
+  background: url(../img/grano.png) 0 0 / 192px repeat;
+  will-change: transform, opacity;
+  animation:
+    grano 1s steps(10) infinite,
+    parpadeo 4.5s steps(30) infinite;
+}
+
+@keyframes grano {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-37px, -81px); }
+  20%  { transform: translate(-113px, 42px); }
+  30%  { transform: translate(66px, -120px); }
+  40%  { transform: translate(-28px, 131px); }
+  50%  { transform: translate(-140px, -22px); }
+  60%  { transform: translate(98px, 77px); }
+  70%  { transform: translate(21px, -147px); }
+  80%  { transform: translate(-86px, 104px); }
+  90%  { transform: translate(140px, -55px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  23%      { opacity: .8; }
+  24%      { opacity: 1; }
+  61%      { opacity: .85; }
+  62%      { opacity: 1; }
+}
+
+.vineta {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(20, 8, 4, .45) 100%);
+}
+
+/* ---------- Pantallas chicas ---------- */
+
+@media (max-width: 720px) {
+  .escena {
+    align-items: flex-start;
+    padding: 16px 12px 24px;
+  }
+  .tarjeta { box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+
+  .papel {
+    min-height: 0;
+    padding: 30cqw 20px 22px;    /* deja espacio para el titular */
+  }
+  .papel__contenido { gap: 36px; }
+  .menu { gap: 14px 20px; }
+  .firma { font-size: 34px; }
+
+  /* Foto apilada: se ancla abajo para que se vean la vitrina y la pareja */
+  .foto {
+    flex-basis: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+  .foto img {
+    inset: auto 0 0 0;
+    height: 165%;
+    object-position: 22% 100%;
+    transform-origin: 30% 90%;
+    animation-duration: 45s;
+  }
+
+  /* Reloj arriba, sobre el edificio, para no tapar a la pareja */
+  .reloj {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    padding: 5px;
+    font-size: 13px;
+  }
+
+  /* Más liviano en celular */
+  .fondo {
+    animation:
+      ken-burns-entrada 9s cubic-bezier(.2, .6, .2, 1) both,
+      ken-burns-deriva 70s ease-in-out 9s infinite alternate;
+  }
+  .pelicula {
+    opacity: .6;
+    animation: grano 1.2s steps(8) infinite;
+  }
+}
+
+/* ---------- Reducir movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo { animation: none; transform: scale(1.05); }
+  .foto img { animation: none; }
+  .pelicula { animation: none; }
+  .celda--gira { animation: none; }
+}
